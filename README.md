@@ -1,0 +1,53 @@
+# Schur sampling memory
+
+**How much quantum memory does a detector need to measure total spin if the particles arrive in two batches?**
+
+For $`n`$ qubits split as evenly as possible, allowing a spin error of $`w`$ reduces the required number of coherent levels from order $`n`$ to order $`n/(w+1)^2`$, down to a minimum of one. A sufficiently large multiple of $`\sqrt n`$ in allowed error makes a classical record alone sufficient, even if the particles arrive one by one.
+
+The input may be entangled across the arrivals. The detector may keep unlimited classical information. Only the quantum dimension surviving the gap is charged. There is no auxiliary shared entanglement. Both batches can be processed collectively.
+
+## The result for qudits
+
+Weak Schur sampling returns the symmetry label of the full state, a partition of $`n`$ into at most $`d`$ rows. For fixed local dimension $`d`$, define $`p=d(d-1)/2`$. The optimal two-batch dimension for additive error at most $`w`$ in **every row** with probability at least two thirds is
+
+```math
+D_*=\Theta_d\!\left(\max\!\left\{1,\frac{n}{(w+1)^2}\right\}^{p}\right).
+```
+
+For a general input the guarantee couples the reported distribution to the ideal one. For a definite symmetry sector it means recovering that label within tolerance. The output is classical. No quantum state needs to be returned.
+
+| Arrival pattern | Resolution | What is established |
+| --- | --- | --- |
+| Two balanced batches or any fixed number of equal batches | Any integer $`w\ge0`$ | Matching dimension bounds, with constants allowed to depend on the batch count |
+| One site at a time | Exact label, constant failure | $`\Theta_d(n^p)`$ levels |
+| One site at a time | Exact law, zero error | Largest irrep dimension after $`n-1`$ sites, exactly $`n`$ levels for qubits |
+| One site at a time | Classical memory alone | Necessary and sufficient tolerance of order $`\sqrt n`$ |
+
+**The remaining gap** is the cost of a site-by-site stream at growing intermediate tolerance. The two-batch lower bound still applies. The upper bound for one compression does not establish that repeating it is safe.
+
+## How the detector works
+
+The first batch is reduced to its symmetry label and an internal quantum register. A measurement selects a frame and smoothly downweights levels far from its highest weight. Only the surviving subspace must cross the gap. The second batch is then coupled to the decoded register. A bound on the filter's commutators limits the displacement of the reported rows.
+
+The converse lets a decoder give a list of plausible labels. Even with arbitrary classical records, a small quantum register cannot support a short enough list on the test ensemble. At coarse resolution a simpler detector sums local measurement results into a classical matrix and reads its eigenvalues.
+
+## Reading paths
+
+- Start with the [worked spin-one example](science/README.md) or the [precise theorem](science/model.md).
+- Follow the [representation facts](science/representations.md) to the [filter](science/filter.md), [list converse](science/converse.md), [streaming results](science/streaming.md) and [finite circuits](science/implementation.md).
+- Learn from [Harrow's Schur transform chapters](learning/HARROW_BRIDGE.md) and the [30 milestones](learning/MILESTONES.md).
+- Compare [prior results](references/RELATED_WORK.md) and the [bibliography](references/references.bib). The [retrieval guide](llms.txt) maps specific questions to their sources.
+
+## Reproduce the small cases
+
+From the repository root with Python 3.9 or later, run
+
+```sh
+python3 verification/check.py
+```
+
+The [verification guide](verification/README.md) explains the exact rational tests and their limits.
+
+## Purpose
+
+This repository serves as a record of the work and a guide for the author’s self-directed learning. For discussion or potential collaboration, please contact Ruge Lin at [gogoko699@gmail.com](mailto:gogoko699@gmail.com).
