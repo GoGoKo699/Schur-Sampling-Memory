@@ -1,0 +1,23 @@
+# Schur Sampling Memory
+
+> Coherent memory needed to sample an approximate Young label for one arbitrary joint quantum state. For qubits the label is the total spin.
+
+## Results and proofs
+
+- [Overview](README.md) gives the scaling and its range.
+- [Spin example](science/README.md) illustrates how exact-label and distance errors differ.
+- [Experiment](science/model.md) defines the single gap, classical record, coupling and theorem.
+- [Representation facts](science/representations.md) proves the selection and zero-weight bounds.
+- [Upper bound](science/filter.md) covers support, Haar normalization, energy and arbitrary inputs.
+- [Lower bound](science/converse.md) covers the list factor, suffix completion and arbitrary decoders.
+- [Streams](science/streaming.md) proves the zero-error optimum, classical threshold and fixed-batch result. Growing intermediate tolerance in a full stream remains open here.
+- [Finite implementation](science/implementation.md) accounts for the frame ensemble and ideal gates. Intra-batch workspace is separate from persistent memory.
+
+## Learning and verification
+
+- [Source bridge](learning/HARROW_BRIDGE.md) connects Harrow’s Schur chapters to the proof.
+- [Milestones](learning/MILESTONES.md) contains M01–M30.
+- [Related work](references/RELATED_WORK.md) and [bibliography](references/references.bib) separate supplied primitives and new results.
+- [Exact checks](verification/README.md) explains how to run python3 verification/check.py and what it checks.
+
+Keep local dimension fixed. Distinguish quantum levels from qubits, classical answers from state reconstruction, and row displacement from total variation. No independent-copy assumption is made.
