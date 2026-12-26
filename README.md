@@ -6,7 +6,13 @@ For $`n`$ qubits split as evenly as possible, allowing a spin error of $`w`$ red
 
 The input may be entangled across the arrivals. The detector may keep unlimited classical information. Only the quantum dimension surviving the gap is charged. There is no auxiliary shared entanglement. Both batches can be processed collectively.
 
-## The result for qudits
+## Returning a sample changes the memory question
+
+Suppose instead that the input consists of identical qubits and the first batch must be returned before the second arrives. The task is to estimate the spectrum while preserving the joint purification. [Gentle Spectrum Estimation](https://github.com/GoGoKo699/Gentle-Spectrum-Estimation/blob/main/science/return.md) gives the collective fidelity and shows how one pointer can interact with both batches on time.
+
+The [finite-memory theorem](science/return.md) shows that **no fixed number of coherent levels reaches that optimum**. Arbitrarily slow growth suffices. At scaled risk $`33/32+o(1)`$, a [ten-level detector](science/pointer.md) preserves fidelity above 0.197283, while every classical record alone gives at most 0.145762 in the limit. Recording which level was used leaves the same estimate and reduces this detector’s fidelity below 0.039.
+
+## The label-only result for qudits
 
 Weak Schur sampling returns the symmetry label of the full state, a partition of $`n`$ into at most $`d`$ rows. For fixed local dimension $`d`$, define $`p=d(d-1)/2`$. The optimal two-batch dimension for additive error at most $`w`$ in **every row** with probability at least two thirds is
 
@@ -35,7 +41,7 @@ The converse lets a decoder give a list of plausible labels. Even with arbitrary
 
 - Start with the [worked spin-one example](science/README.md) or the [precise theorem](science/model.md).
 - Follow the [representation facts](science/representations.md) to the [filter](science/filter.md), [list converse](science/converse.md), [streaming results](science/streaming.md) and [finite circuits](science/implementation.md).
-- Learn from [Harrow's Schur transform chapters](learning/HARROW_BRIDGE.md) and the [30 milestones](learning/MILESTONES.md).
+- Learn from [Watrous on symmetry and fidelity, with Harrow on the Schur transform](learning/HARROW_BRIDGE.md) and the [30 milestones](learning/MILESTONES.md).
 - Compare [prior results](references/RELATED_WORK.md) and the [bibliography](references/references.bib). The [retrieval guide](llms.txt) maps specific questions to their sources.
 
 ## Reproduce the small cases
@@ -44,6 +50,7 @@ From the repository root with Python 3.9 or later, run
 
 ```sh
 python3 verification/check.py
+python3 verification/check_pointer.py
 ```
 
 The [verification guide](verification/README.md) explains the exact rational tests and their limits.

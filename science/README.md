@@ -22,3 +22,7 @@ So this compressed branch makes an exact-label error with probability 2/5 yet ne
 The number of independent entries below a branching array's top row determines how many levels fit near its highest vector. Smoothing over twice the height approximately halves the bound on mean squared row motion. In the converse, fixing a weight removes one degree of freedom per row. The same number of free rows controls how many true labels can lie near a guess. Together these counts produce the inverse square in the tolerance.
 
 [Project overview](../README.md) · [Reading guide](../learning/HARROW_BRIDGE.md) · [Related work](../references/RELATED_WORK.md) · [Verification](../verification/README.md)
+
+## A second question about the same gap
+
+[Returning the first block](return.md) gives a different task on independent copies. It tests the full purification after both returns. The [finite pointer](pointer.md) uses a short register with no extra record of its level.

@@ -15,9 +15,10 @@
 
 ## Learning and verification
 
-- [Source bridge](learning/HARROW_BRIDGE.md) connects Harrow’s Schur chapters to the proof.
+- [Two-block return](science/return.md) characterizes the purification frontier at fixed memory. [Finite pointer](science/pointer.md) gives the ten-level example and the convergence bound, with independent checks in verification/check_pointer.py.
+- [Source bridge](learning/HARROW_BRIDGE.md) connects Watrous on symmetry and channel fidelity to the two tests and Harrow on the Schur transform to the representation proof.
 - [Milestones](learning/MILESTONES.md) contains M01–M30.
 - [Related work](references/RELATED_WORK.md) and [bibliography](references/references.bib) separate supplied primitives and new results.
 - [Exact checks](verification/README.md) explains how to run python3 verification/check.py and what it checks.
 
-Keep local dimension fixed. Distinguish quantum levels from qubits, classical answers from state reconstruction, and row displacement from total variation. No independent-copy assumption is made.
+Keep local dimension fixed. Distinguish quantum levels from qubits, classical answers from state reconstruction, and row displacement from total variation. Label sampling covers arbitrary inputs. Only the separate purification test assumes identical independent qubits.

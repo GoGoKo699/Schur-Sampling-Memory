@@ -31,3 +31,7 @@ For two equal symmetric qubit blocks, the parity of the total spin determines ex
 For a coarse one-particle-at-a-time readout, the local reconstruction rule goes back to tight rank-one measurements ([Scott, Eq. 56](https://arxiv.org/abs/quant-ph/0604049v6)). [Huang, Kueng and Preskill](https://arxiv.org/abs/2002.08953v2) develop classical shadows, including local random measurements. The additional step here is to control the row error on a single joint input, where different sites can be correlated.
 
 [Scientific account](../science/README.md) · [Bibliography](references.bib) · [Project overview](../README.md)
+
+## The cost of returning an early batch
+
+[Watrous](https://cs.uwaterloo.ca/~watrous/TQI/TQI.pdf), Proposition 3.31, gives the Kraus trace formula. We square his mapping fidelity to obtain the purification pass probability. [Gentle Spectrum Estimation](https://github.com/GoGoKo699/Gentle-Spectrum-Estimation/blob/ce49bab64aa1bf77bfa7b6c5252c0b7e018efa59/science/frontier.md) identifies the collective optimum by a weighted convolution. Its [causal construction](https://github.com/GoGoKo699/Gentle-Spectrum-Estimation/blob/main/science/return.md) couples one pointer to both Schur rows. Our [memory result](../science/return.md) uses the earlier rank restriction on each outcome, now applied to a returned channel. The joint purification test keeps track of coherence that a list of plausible labels need never preserve.
