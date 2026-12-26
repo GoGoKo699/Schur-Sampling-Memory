@@ -27,7 +27,7 @@ jobs:
     runs-on: ubuntu-24.04
     timeout-minutes: 45
     env:
-      CAPTURE_REVISION: '29ba45a4fb00751c7b731ddbc9615a0ac4372e41'
+      CAPTURE_REVISION: '45fb914441d7f64ad9b08e85da6305a8d63295a6'
       PROOF_PAGE: 'science/return.md'
     steps:
       - name: Check out validation helper source
