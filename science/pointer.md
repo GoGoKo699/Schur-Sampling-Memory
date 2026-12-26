@@ -34,7 +34,7 @@ Take $`\delta=3/10`$, $`w=(3,4,5,6,6,6,6,5,4,3)/\sqrt{244}`$. Let $`\psi`$ be pr
 ```math
 v=\sum_{ik}\alpha_{ik}\frac{2s_i^2s_k^2}{b_{ik}},\qquad
 G(t)=\sum_{ik}\alpha_{ik}
-\sqrt{\frac{2b_{ik}}{1+2b_{ik}}}\exp\!\left(-\frac{t^2}{2+4b_{ik}}\right).
+\frac{\sqrt{2b_{ik}}}{\sqrt{1+2b_{ik}}}\exp\!\left(-\frac{t^2}{2+4b_{ik}}\right).
 ```
 
 Pair $`u`$ and $`-u`$ in $`P_j`$. Using $`\cosh(\delta ju)\ge1`$ and $`e^{-u^2/2}\ge1-u^2/2`$ gives $`P_j\ge\delta\phi(\delta j)(1-\delta^2/12)`$. Also $`P_0\le\delta\phi(0)`$. Rational square root bracketing, the bounds $`333/106\lt \pi\lt 355/113`$ and degree-23 lower Taylor polynomials for negative exponentials certify

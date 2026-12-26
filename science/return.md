@@ -8,7 +8,7 @@ The [classical bound and causal construction](https://github.com/GoGoKo699/Gentl
 
 ## Local coordinates
 
-In the Gaussian experiment let $`x_i`$ be independent with laws $`N(\theta/2,1/2)`$. Write $`z=x_1+x_2`$ and $`u=x_1-x_2`$. Their laws are independent $`N(\theta,1)`$ and $`N(0,1)`$. These are coherent controls before readout. The fidelity of a vector of branch amplitudes is the squared norm of its expectation. Using a classical observation in place of a control would change that score.
+In the Gaussian experiment let $`x_i`$ be independent with laws $`N(\theta/2,1/2)`$. Write $`z=x_1+x_2`$ and $`u=x_1-x_2`$. Their laws are independent $`N(\theta,1)`$ and $`N(0,1)`$. These are coherent controls before readout. For a vector of branch amplitudes $`a`$, the purification score is $`\|\mathbb E a\|^2`$ because a diagonal Kraus trace is the average of its diagonal entries. Using a classical observation in place of a control would change that score.
 
 ## Admissible instruments
 
@@ -27,7 +27,7 @@ Q=\frac12\sum_j\langle a_j,(T\otimes P)a_j\rangle .
 
 **Exact formula.** $`C_D(b)`$ is the supremum of the mean $`Q`$ over finite probability mixtures of such choices with mean $`B\le b`$. The formula retains the isometry constraint. Optimizing unrelated rank-bounded functions could enlarge the feasible set.
 
-Record $`c`$ in the first round with vector amplitude density $`A(x_1-c)`$ in memory. In the second round apply $`W(x_2-c)`$ and read $`j`$, reporting $`2c+y_j`$. Both rounds leave their controls available for uncomputation. At fixed $`c`$ translate both coordinates by $`-c`$. The parameter becomes $`\theta-2c`$. Integrating over $`c`$ gives half the integral over this translated parameter. The Gaussian identities
+Record $`c`$ in the first round with vector amplitude density $`A(x_1-c)`$ in memory. In the second round apply $`W(x_2-c)`$ and read $`j`$, reporting $`Y=2c+y_j`$. Both rounds leave their controls available for uncomputation. At fixed $`c`$ translate both coordinates by $`-c`$. The parameter becomes $`\theta-2c`$. Integrating over $`c`$ gives half the integral over this translated parameter. The Gaussian identities
 
 ```math
 \int \phi(z-t)(t-y)^2dt=1+(z-y)^2,\quad
@@ -50,7 +50,7 @@ On each input basis word $`r`$, split the first output word by its bitwise diffe
 
 ### Types and Gaussian controls
 
-Draw one random representative word uniformly per type on each side, independently, by classical tables chosen before the experiment. Use the representative's vector or row controlled on the type. This reproduces the report law on averaging. Jensen applied to the squared norm of the mean branch vector shows fidelity can only increase. Include table randomness in the early record. The resulting form is $`[W_t(x_2)A_t(x_1)]_j`$ with $`\sum_t\|A_t(x_1)\|^2=1`$ and $`W_t^\dagger W_t=I`$ pointwise. Fix interior $`p_0`$ and use $`p=p_0+\sqrt{p_0(1-p_0)}\theta/\sqrt N`$ on $`|\theta|\le L`$. Use jittered counts $`x_i=(K_i+U_i-np_0)/\sqrt{Np_0(1-p_0)}`$ here, where the independent jitters are uniform on half a unit on either side of zero, extending functions by endpoint types outside their cells. Clip the analogously scaled report to $`[-L,L]`$. At each fixed $`L`$, the Gaussian substitution costs $`o(1)`$ uniformly for the bounded loss and unit-norm amplitude vectors. The frozen risk metric changes by a factor tending uniformly to one. Discretization can be taken arbitrarily fine.
+Draw one random representative word uniformly per type on each side, independently, by classical tables chosen before the experiment. Use the representative's vector or row controlled on the type. This reproduces the report law on averaging. Jensen applied to the squared norm of the mean branch vector shows fidelity can only increase. Include table randomness in the early record. The resulting form is $`[W_t(x_2)A_t(x_1)]_j`$ with $`\sum_t\|A_t(x_1)\|^2=1`$ and $`W_t^\dagger W_t=I`$ pointwise. Fix interior $`p_0`$ and use $`p=p_0+\sqrt{p_0(1-p_0)}\theta/\sqrt N`$ on $`|\theta|\le L`$. Let $`K_i`$ count the more likely letter in block $`i`$. Use jittered counts $`x_i=(K_i+U_i-np_0)/\sqrt{Np_0(1-p_0)}`$ with independent $`U_i`$ uniform on $`[-1/2,1/2]`$. Extend the vector and isometry by the endpoint types beyond their cells. Clip the analogously scaled report to $`[-L,L]`$. At each fixed $`L`$, the Gaussian substitution costs $`o(1)`$ uniformly for the bounded loss and unit-norm amplitude vectors. The frozen risk metric changes by a factor tending uniformly to one. Discretization can be taken arbitrarily fine.
 
 ### Recover a covariant mixture
 
@@ -65,7 +65,12 @@ Take the sample size to infinity first and then $`L`$ to infinity. An excess $`o
 
 ## Why finite memory falls strictly short
 
-Translate $`z`$ by each report offset so that the cost is centered at zero. This translates both input coordinates by the same constant and preserves their separation rank. Each resulting amplitude $`a`$ is a sum of at most $`D`$ products of one function per input. Set $`w_s(z)=(s+z^2)^{-1/2}`$. The [spectral proof](https://github.com/GoGoKo699/Gentle-Spectrum-Estimation/blob/ce49bab64aa1bf77bfa7b6c5252c0b7e018efa59/science/frontier.md) gives a contact value $`s\gt 0`$ with $`C_\infty(b)=k_s(s+b)`$, where $`k_s=\|w_s T w_s\|`$ is a simple isolated eigenvalue of this compact positive operator and $`u_s`$ its positive unit eigenvector. For every nonzero amplitude define $`v=\sqrt{s+z^2}\,a/\|\sqrt{s+z^2}\,a\|`$. The ratio of its fidelity contribution to its contribution to $`s+B`$ is the quadratic form of $`(w_s T w_s)\otimes P`$ at $`v`$.
+Translate $`z`$ by each report offset so that the cost is centered at zero. This translates both input coordinates by the same constant and preserves their separation rank. Each resulting amplitude $`a`$ is a sum of at most $`D`$ products of one function per input. Set $`w_s(z)=(s+z^2)^{-1/2}`$. The [spectral proof](https://github.com/GoGoKo699/Gentle-Spectrum-Estimation/blob/ce49bab64aa1bf77bfa7b6c5252c0b7e018efa59/science/frontier.md) gives a contact value $`s\gt 0`$ with $`C_\infty(b)=k_s(s+b)`$, where $`k_s=\|w_s T w_s\|`$ is a simple isolated eigenvalue of this compact positive operator and $`u_s`$ its positive unit eigenvector. For every nonzero amplitude define $`v=\sqrt{s+z^2}\,a/\|\sqrt{s+z^2}\,a\|`$. The Rayleigh quotient is
+
+```math
+\frac{\langle a,(T\otimes P)a\rangle}{s\|a\|^2+\|za\|^2}
+=\langle v,((w_s T w_s)\otimes P)v\rangle .
+```
 
 The supremum of this ratio over the rank-restricted amplitudes is strictly smaller than $`k_s`$. Otherwise compactness, positivity and simplicity force a maximizing sequence of $`v`$ to converge, up to phases, in norm to $`u_s(z)1(u)`$. Multiplication by $`w_s`$ then forces the normalized amplitudes to converge on every bounded rectangle of the original two coordinates in ordinary square norm to $`f(x_1+x_2)`$ with $`f=w_s u_s\ne0`$. The Gaussian weight is bounded below on those rectangles. Rank at most $`D`$ is closed there by the singular-value characterization for square-integrable kernels.
 
