@@ -13,12 +13,14 @@
 - [Streams](science/streaming.md) proves the zero-error optimum, classical threshold and fixed-batch result. Growing intermediate tolerance in a full stream remains open here.
 - [Finite implementation](science/implementation.md) accounts for the frame ensemble and ideal gates. Intra-batch workspace is separate from persistent memory.
 
+- [Identical copies](science/iid.md) gives the fixed-memory testing gap for a common axis, the collective success and the uniform TV threshold. [Information loss](science/information.md) covers adaptive instruments and singular limits. Run verification/check_iid.py and verification/check_information.py.
+
 ## Learning and verification
 
 - [Two-block return](science/return.md) characterizes the purification frontier at fixed memory. [Finite pointer](science/pointer.md) gives the ten-level example and the convergence bound, with independent checks in verification/check_pointer.py.
-- [Source bridge](learning/HARROW_BRIDGE.md) connects Watrous on symmetry and channel fidelity to the two tests and Harrow on the Schur transform to the representation proof.
+- [Source bridge](learning/HARROW_BRIDGE.md) connects Watrous on symmetry and channel fidelity to the three experiments and Harrow on the Schur transform to the representation proof.
 - [Milestones](learning/MILESTONES.md) contains M01–M30.
 - [Related work](references/RELATED_WORK.md) and [bibliography](references/references.bib) separate supplied primitives and new results.
 - [Exact checks](verification/README.md) explains how to run python3 verification/check.py and what it checks.
 
-Keep local dimension fixed. Distinguish quantum levels from qubits, classical answers from state reconstruction, and row displacement from total variation. Label sampling covers arbitrary inputs. Only the separate purification test assumes identical independent qubits.
+Keep local dimension fixed. Distinguish quantum levels from qubits, classical answers from state reconstruction, and row displacement from total variation. The general label theorem covers arbitrary inputs. The returned-state test and the consumed-copy result assume identical independent qubits.
