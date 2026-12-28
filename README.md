@@ -6,6 +6,14 @@ For $`n`$ qubits split as evenly as possible, allowing a spin error of $`w`$ red
 
 The input may be entangled across the arrivals. The detector may keep unlimited classical information. Only the quantum dimension surviving the gap is charged. There is no auxiliary shared entanglement. Both batches can be processed collectively.
 
+## Consuming a stream of identical qubits
+
+For identical independent qubits received one at a time, how much memory suffices to sample the **whole total-spin law** with vanishing total variation error, uniformly over spectra and axes? The quantum dimension must tend to infinity. **Any rate of divergence suffices.**
+
+The [binary test](science/iid.md) distinguishes the maximally mixed state from Bloch length $`2/\sqrt n`$ along one common hidden uniform axis. With equal priors the collective success tends to 0.71942248. Every fixed quantum dimension has a strict asymptotic gap, even with unlimited classical feedback. The [information bound](science/information.md) explains why four fresh qubits already expose a loss when one qubit persists.
+
+[One-Qubit Spectrum Sampling](https://github.com/GoGoKo699/One-Qubit-Spectrum-Sampling/blob/main/science/schur.md) supplies the sampler. It combines classical descriptions of measured spin states near equal eigenvalues with a one-qubit count sampler farther away. This result consumes the copies. The next experiment tests their return.
+
 ## Returning a sample changes the memory question
 
 Suppose instead that the input consists of identical qubits and the first batch must be returned before the second arrives. The task is to estimate the spectrum while preserving the joint purification. [Gentle Spectrum Estimation](https://github.com/GoGoKo699/Gentle-Spectrum-Estimation/blob/main/science/return.md) gives the collective fidelity and shows how one pointer can interact with both batches on time.
@@ -29,7 +37,7 @@ For a general input the guarantee couples the reported distribution to the ideal
 | One site at a time | Exact law, zero error | Largest irrep dimension after $`n-1`$ sites, exactly $`n`$ levels for qubits |
 | One site at a time | Classical memory alone | Necessary and sufficient tolerance of order $`\sqrt n`$ |
 
-**The remaining gap** is the cost of a site-by-site stream at growing intermediate tolerance. The two-batch lower bound still applies. The upper bound for one compression does not establish that repeating it is safe.
+**For arbitrary joint inputs, the remaining gap** is the cost of a site-by-site stream at growing intermediate tolerance. The two-batch lower bound still applies. The upper bound for one compression does not establish that repeating it is safe.
 
 ## How the detector works
 
@@ -51,6 +59,8 @@ From the repository root with Python 3.9 or later, run
 ```sh
 python3 verification/check.py
 python3 verification/check_pointer.py
+python3 verification/check_iid.py
+python3 verification/check_information.py
 ```
 
 The [verification guide](verification/README.md) explains the exact rational tests and their limits.

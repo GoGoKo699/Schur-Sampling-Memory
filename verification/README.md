@@ -1,10 +1,12 @@
 # Checks for Schur sampling memory
 
-Run both scripts from the repository root with Python 3.9 or newer. They use only the standard library.
+Run all four scripts from the repository root with Python 3.9 or newer. They use only the standard library.
 
 ```sh
 python3 verification/check.py
 python3 verification/check_pointer.py
+python3 verification/check_iid.py
+python3 verification/check_information.py
 ```
 
 A successful run exits with code zero. An unexpected value raises an assertion identifying the case.
@@ -38,3 +40,9 @@ The [spin-one example](../science/README.md) uses `spin_law(2, 2)`. In that func
 - **Dephasing control.** Recording the memory level leaves the readout probabilities and risk unchanged. It removes the cross terms between different levels in the fidelity. The last row measures the effect.
 
 The quadrature values are numerical checks. Only the rational inequalities in the middle column are certified by this script.
+
+## Consumed independent copies
+
+[check_iid.py](check_iid.py) integrates the proposed positive ensemble in every spin weight through eight sites and checks its derivative. Two integrals for the limiting CDF use radial likelihoods and Cartesian slices. For zero against two the threshold is 2.052912755599 and the limiting success is 0.719422481407. Direct finite spin sums give 0.7194761592 at 4,095 copies and 0.7194315413 at 16,384. The script also checks radii one against two and two against three.
+
+[check_information.py](check_information.py) uses rational arithmetic with noncommuting states and derivatives. It tests the two-square identity, additivity, loss of the outcome probability term in an incorrect variant, and cancellation of couplings to small eigenvalues, including repeated interpolation roots. The [uniform deficit](../science/information.md) and its [conversion into a testing gap](../science/iid.md) are proved analytically. These checks do not estimate the optimal success at a given memory size.

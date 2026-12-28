@@ -26,3 +26,7 @@ The number of independent entries below a branching array's top row determines h
 ## A second question about the same gap
 
 [Returning the first block](return.md) gives a different task on independent copies. It tests the full purification after both returns. The [finite pointer](pointer.md) uses a short register with no extra record of its level.
+
+## Independent copies that can be consumed
+
+The [radial decision](iid.md) uses a classical mixture of spin states to study a quantum test. By varying the suffix in that representation we recover a necessary condition on the information retained halfway through the stream. The [fixed-dimension bound](information.md) rules it out for all adaptive instruments. The argument prices repeated compressions and does not need entangled inputs. The [sampler](https://github.com/GoGoKo699/One-Qubit-Spectrum-Sampling/blob/main/science/schur.md) gives the matching memory threshold.
