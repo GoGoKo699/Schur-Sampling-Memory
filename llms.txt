@@ -24,3 +24,6 @@
 - [Exact checks](verification/README.md) explains how to run python3 verification/check.py and what it checks.
 
 Keep local dimension fixed. Distinguish quantum levels from qubits, classical answers from state reconstruction, and row displacement from total variation. The general label theorem covers arbitrary inputs. The returned-state test and the consumed-copy result assume identical independent qubits.
+
+Detecting a burst with fixed quantum memory — science/fixed-memory-bursts.md
+For ρ = diag(0.8,0.2) and σ = (I+0.4X)/2, false alarm at most exp(−mD(σ‖ρ)−m^(1/3)) forces acceptance of σ to decay exponentially at every fixed quantum memory dimension. A retained qubit already loses information over four arrivals.

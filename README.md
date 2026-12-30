@@ -65,6 +65,14 @@ python3 verification/check_information.py
 
 The [verification guide](verification/README.md) explains the exact rational tests and their limits.
 
+## Detecting a burst with fixed quantum memory
+
+For ρ = diag(0.8,0.2) and σ = (I+0.4X)/2, false alarm at most exp(−mD(σ‖ρ)−m^(1/3)) forces acceptance of σ to decay exponentially at every fixed quantum memory dimension. A retained qubit already loses information over four arrivals.
+
+The symmetric subspace reveals what an instrument with a small quantum output loses, even when its classical labels are unrestricted. See also [Quantum-Transient-Detection](https://github.com/GoGoKo699/Quantum-Transient-Detection). The rare-event test fixes the divergence per arrival needed to accept a burst with appreciable probability.
+
+[Result and argument](science/fixed-memory-bursts.md)
+
 ## Purpose
 
 This repository serves as a record of the work and a guide for the author’s self-directed learning. For discussion or potential collaboration, please contact Ruge Lin at [gogoko699@gmail.com](mailto:gogoko699@gmail.com).
